@@ -1,0 +1,5 @@
+# uname-machine case registry-reference
+x86_64 mssql docker.io/xdlyqdocker/java-replay-jdbc@sha256:afa742a428ede8836e57916bede17eff536d462ed0a963ad0797fec54aa32020
+x86_64 refine docker.io/xdlyqdocker/java-replay-openrefine@sha256:e0180de93d1820efa7266cd3a22d54b6c46b676d30219d915145543582f5c201
+aarch64 mssql docker.io/xdlyqdocker/java-replay-jdbc@sha256:b7c62d743e977bfc42f53e79e0a9f818a9b60d9465bbce1a38733b18510fa99c
+aarch64 refine docker.io/xdlyqdocker/java-replay-openrefine@sha256:7c8ca59e1e7bddfdf687f6291731ba7a6fbb7cf76721010f4b0f88b8dd1ecd0e

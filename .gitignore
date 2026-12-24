@@ -1,0 +1,10 @@
+/inputs/
+/downloads/
+/results/
+/sandbox-results/
+/.inputs.*
+__pycache__/
+.DS_Store
+
+.venv/
+/smoke.*/

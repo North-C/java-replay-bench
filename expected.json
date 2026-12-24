@@ -1,0 +1,39 @@
+{
+  "mssql": {
+    "patch_sha256": "df24bf7cf96057f23199039d15a291ef417372bef83e74ba0c8d9e2fb7552c0e",
+    "source_trace_sha256": "c20f88cb04b48a874df7cfa7679ebf8e8dfa28319d1810bcf4978dfd03df8760",
+    "actions_sha256": "231fa19b8c91a361aa294e33f410884a2814addb5c529f635c007318707e566a",
+    "nonzero": {
+      "8": 2,
+      "9": 1,
+      "33": 1,
+      "44": 1,
+      "45": 1,
+      "52": 1,
+      "53": 1
+    },
+    "pipelines": {
+      "34": "0 0",
+      "35": "0",
+      "38": "0",
+      "39": "0 0",
+      "40": "0 0",
+      "44": "1"
+    }
+  },
+  "refine": {
+    "patch_sha256": "8189e99cba717c1f62f84da49186214a518e2a8c730ebffb2a10009b7fcf010e",
+    "source_trace_sha256": "d50171cd796f61f310cb776d6ae9f7c0b7abbc007238a5d6f9d1d15f0d61e93b",
+    "actions_sha256": "71a9483dd1195b94487e71e6bcc78469cca78a7634db903042020995c60e59d8",
+    "nonzero": {
+      "11": 1,
+      "43": 1
+    },
+    "pipelines": {
+      "41": "0 0",
+      "42": "0 0",
+      "43": "1",
+      "44": "0"
+    }
+  }
+}
