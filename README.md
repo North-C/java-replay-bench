@@ -4,6 +4,8 @@
 
 仓库只保存运行器、轨迹、依赖配置与校验值。应用源码、JDK、Maven 和本地依赖仓库由 `prepare.sh` 根据 [images.lock](images.lock) 中的架构和镜像摘要下载，不进入 Git。准备阶段需要网络，正式回放禁止访问外网。
 
+**完整操作步骤见[复现操作指南](docs/reproduction-guide.zh-CN.md)**（[PDF](docs/reproduction-guide.zh-CN.pdf)），包括主机检查、依赖准备、裸机与单沙箱回放、验收和排错。实测结果见[鲲鹏 950 与 EPYC 9654 对比报告](https://github.com/North-C/materials/blob/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md)。
+
 ## 先核对环境
 
 使用隔离的 Linux 测试机。实测环境为 openEuler 24.03 LTS SP3、Python 3.11.6、Bash 5.2、Git 2.43、glibc 2.38，架构支持 x86_64 和 aarch64。需要可写的 **cgroup v1 memory** 控制器、独立网络命名空间、GNU coreutils、procps、util-linux。默认 CPU 32、34 必须在线，位于同一插槽和 NUMA 节点、不同物理核，共享 L3。UID 50762 必须空闲。纯 cgroup v2 系统不能直接使用本入口。
