@@ -4,7 +4,7 @@
 
 仓库只保存运行器、轨迹、依赖配置与校验值。应用源码、JDK、Maven 和本地依赖仓库由 `prepare.sh` 根据 [images.lock](images.lock) 中的架构和镜像摘要下载，不进入 Git。准备阶段需要网络，正式回放禁止访问外网。
 
-**完整操作步骤见[复现操作指南](docs/reproduction-guide.zh-CN.md)**（[PDF](docs/reproduction-guide.zh-CN.pdf)），包括主机检查、依赖准备、裸机与单沙箱回放、验收和排错。实测结果见[鲲鹏 950 与 EPYC 9654 对比报告](https://github.com/North-C/materials/blob/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-kunpeng950-epyc9654-20261224/README.md)。
+**完整操作步骤见[复现操作指南](docs/reproduction-guide.zh-CN.md)**（[PDF](docs/reproduction-guide.zh-CN.pdf)），包括主机检查、依赖准备、裸机与单沙箱回放、验收和排错。实测结果见[ARM 机型 A 与 x86 机型 B 对比报告](https://github.com/North-C/materials/blob/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/README.md)。
 
 ## 先核对环境
 
