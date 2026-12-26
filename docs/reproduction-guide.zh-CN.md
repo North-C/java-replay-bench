@@ -4,6 +4,8 @@
 
 本指南复现两条编码任务，从检索源码、修改代码、编译和验证到导出补丁。SQL Server JDBC #1838 有 56 个可执行步骤，OpenRefine #6161 有 49 个。回放期间没有常驻 Java 服务，也没有模型推理。
 
+文中用代称表示原实验的两台测试机：**ARM 机型 A** 为 ARM64 服务器，**x86 机型 B** 为 x86-64 服务器，配置见第 1.1 节的表格。
+
 - **只测裸机**，按第 1 至 3 节准备和运行，再按第 5 节验收。两个架构分别使用原生运行时。
 - **比较单沙箱**，先在同一台机器取得合格的裸机基线，再按第 4 节逐个创建沙箱。每种环境都应有 12 条轨迹记录、630 条命令记录，包含预热。
 
@@ -33,7 +35,7 @@ df -i .
 uptime
 ```
 
-| 核对项 | 鲲鹏 950 7592C | AMD EPYC 9654 |
+| 核对项 | ARM 机型 A | x86 机型 B |
 |---|---|---|
 | 平台 | Linux ARM64（aarch64） | Linux AMD64（x86_64） |
 | 拓扑 | 2 路，每路 96 核，每核 2 线程 | 2 路，每路 96 核，每核 2 线程 |
@@ -69,7 +71,7 @@ if test -r /sys/devices/system/cpu/cpufreq/boost; then
 fi
 ```
 
-`boost` 的 0 表示关闭、1 表示开启。频率读数单位为 kHz。一次采样不能代表整次测试。归档中，镜像配置组裸机每次正式回放结束时，CPU 32 的读数在鲲鹏上为 2.30 GHz，在 EPYC 上约为 3.69 至 3.73 GHz。事后查看的空闲频率不能替代测量值。沙箱采集的 CPU 32 属于宿主机，不能作为沙箱虚拟核的实际频率。缺失配置项时先核对处理器驱动和脚本读取的路径，记录无法取得的读数。不要为对齐历史值在共享节点上全局更改调频、交换分区或文件页缓存。
+`boost` 的 0 表示关闭、1 表示开启。频率读数单位为 kHz。一次采样不能代表整次测试。归档中，镜像配置组裸机每次正式回放结束时，CPU 32 的读数在 ARM 机型 A 上为 2.30 GHz，在 x86 机型 B 上约为 3.69 至 3.73 GHz。事后查看的空闲频率不能替代测量值。沙箱采集的 CPU 32 属于宿主机，不能作为沙箱虚拟核的实际频率。缺失配置项时先核对处理器驱动和脚本读取的路径，记录无法取得的读数。不要为对齐历史值在共享节点上全局更改调频、交换分区或文件页缓存。
 
 ### 1.2 预留测试窗口
 
@@ -116,7 +118,7 @@ cat images.lock
 bash prepare.sh
 ```
 
-仓库清单中的 `mssql` 对应 `docker.io/xdlyqdocker/java-replay-jdbc`，`refine` 对应 `docker.io/xdlyqdocker/java-replay-openrefine`。只有对应架构的两个镜像均能按摘要拉取时才能使用这条路径。2026 年 12 月 24 日 11:54（北京时间）匿名回读标签清单和各架构清单，摘要均与 `images.lock` 一致。当时未从公网重新拉取全部镜像层，使用时请以 `docker pull` 的实际结果为准。验证范围和校验值见[依赖清单](https://github.com/North-C/materials/blob/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-kunpeng950-epyc9654-20261224/DEPENDENCIES.md)。不要把上游原始源镜像、另一架构的镜像或相同标签下的其他版本直接代入。
+仓库清单中的 `mssql` 对应 `docker.io/xdlyqdocker/java-replay-jdbc`，`refine` 对应 `docker.io/xdlyqdocker/java-replay-openrefine`。只有对应架构的两个镜像均能按摘要拉取时才能使用这条路径。2026 年 12 月 24 日 11:54（北京时间）匿名回读标签清单和各架构清单，摘要均与 `images.lock` 一致。当时未从公网重新拉取全部镜像层，使用时请以 `docker pull` 的实际结果为准。验证范围和校验值见[依赖清单](https://github.com/North-C/materials/blob/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224/DEPENDENCIES.md)。不要把上游原始源镜像、另一架构的镜像或相同标签下的其他版本直接代入。
 
 **方式二 · 使用已取得的本地离线包。** 无法联网时，在目标机放置同版仓库和三个经校验的输入文件。将文件原样放入仓库根目录的 `downloads/`，再执行离线准备。该路径还需要 zstd。公共数据包来自随实验保留的离线文件，目前未公开，JDK 使用[华为官方毕昇 JDK](https://repo.huaweicloud.com/kunpeng/archive/compiler/bisheng_jdk/) 原包。
 
@@ -376,10 +378,10 @@ PY
 
 | 机器 | 用例 | 裸机中位数（标准差） | 单沙箱中位数（标准差） |
 |---|---|---:|---:|
-| 鲲鹏 950 | JDBC | 12.32（0.03） | 11.09（0.16） |
-| 鲲鹏 950 | OpenRefine | 24.76（0.16） | 24.61（1.09） |
-| EPYC 9654 | JDBC | 11.06（0.15） | 10.72（0.25） |
-| EPYC 9654 | OpenRefine | 21.27（0.14） | 22.00（0.16） |
+| ARM 机型 A | JDBC | 12.32（0.03） | 11.09（0.16） |
+| ARM 机型 A | OpenRefine | 24.76（0.16） | 24.61（1.09） |
+| x86 机型 B | JDBC | 11.06（0.15） | 10.72（0.25） |
+| x86 机型 B | OpenRefine | 21.27（0.14） | 22.00（0.16） |
 
 ### 5.4 遇到异常时先定位步骤
 
